@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Scanner — OSINT Intelligence</title>
+    <meta name="description" content="Username and email OSINT reconnaissance tool. Web-based input and output.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Georgia&family=Courier+New&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="main-title">USER<span class="dot">.</span>SCANNER</h1>
+            <p class="subtitle">OSINT Intelligence Recon</p>
+            <p class="tagline">Username and email account enumeration</p>
+        </div>
+        <div class="system-status" id="systemStatus">
+            <span class="status-indicator"></span>
+            <span class="status-text">ONLINE</span>
+        </div>
+    </header>
+
+    <main class="app-main">
+        
+        <section class="scan-section card">
+            <div class="card-header">
+                <span class="card-icon">[TARGET]</span>
+                <h2 class="card-title">Target Acquisition</h2>
+            </div>
+            <div class="card-body">
+                <div class="input-group">
+                    <label for="targetInput">Target Identifier</label>
+                    <div class="input-wrapper">
+                        <span class="input-prefix">&gt;</span>
+                        <input 
+                            type="text" 
+                            id="targetInput" 
+                            placeholder="Enter username or email address..."
+                            maxlength="255"
+                        >
+                    </div>
+                    <div class="input-hint">Example: john_doe / john.doe@example.com</div>
+                </div>
+
+                <div class="scan-options">
+                    <div class="option-group">
+                        <label class="option-label">Scan Mode</label>
+                        <div class="option-toggle">
+                            <button class="mode-btn active" data-mode="auto" id="modeAuto">Auto</button>
+                            <button class="mode-btn" data-mode="username" id="modeUser">Username</button>
+                            <button class="mode-btn" data-mode="email" id="modeEmail">Email</button>
+                        </div>
+                    </div>
+
+                    <div class="option-group">
+                        <label class="option-label">Options</label>
+                        <div class="option-checkboxes">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optLoud">
+                                <span class="checkbox-custom"></span>
+                                Allow loud modules
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optShowAll">
+                                <span class="checkbox-custom"></span>
+                                Show all results
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optNoNsfw">
+                                <span class="checkbox-custom"></span>
+                                Filter NSFW
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optVerbose">
+                                <span class="checkbox-custom"></span>
+                                Verbose URLs
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="optCross">
+                                <span class="checkbox-custom"></span>
+                                Cross-scan pivot
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scan-actions">
+                    <button class="btn-scan" id="btnScan" disabled>
+                        <span class="btn-icon">[RUN]</span>
+                        <span class="btn-text">Start Scan</span>
+                    </button>
+                    <button class="btn-clear" id="btnClear">
+                        <span class="btn-icon">[CLEAR]</span>
+                        <span class="btn-text">Clear</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section card hidden" id="resultsSection">
+            <div class="card-header">
+                <span class="card-icon">[RESULTS]</span>
+                <h2 class="card-title">Scan Results</h2>
+                <div class="results-meta" id="resultsMeta"></div>
+            </div>
+            <div class="card-body">
+                <div class="results-summary" id="resultsSummary"></div>
+
+                <div class="results-toolbar">
+                    <button class="btn-export" id="btnExportJson">
+                        <span class="btn-icon">[JSON]</span>
+                        <span class="btn-text">Export JSON</span>
+                    </button>
+                    <button class="btn-export" id="btnExportCsv">
+                        <span class="btn-icon">[CSV]</span>
+                        <span class="btn-text">Export CSV</span>
+                    </button>
+                    <div class="result-filters">
+                        <span class="filter-label">Filter:</span>
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="found">Found</button>
+                        <button class="filter-btn" data-filter="errors">Errors</button>
+                        <button class="filter-btn" data-filter="skipped">Skipped</button>
+                    </div>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <!-- Results injected here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 OSINT Tools. For authorized security research and defensive investigations only.</p>
+            <p class="disclaimer">Unauthorized use against targets you do not own or have explicit permission to scan is prohibited.</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">
+        <div class="toast-message" id="toastMessage"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
